@@ -400,6 +400,8 @@
     var aptIntroPlayed = { 1: false, 2: false };
     var timer = null;
     var cardApt = function (card) {
+      var marked = card.getAttribute('data-apt');
+      if (marked) return parseInt(marked, 10);
       var seq = parseInt(card.getAttribute('data-apt-seq') || '0', 10);
       return Math.floor(seq / photosPerApt) + 1;
     };
@@ -419,8 +421,9 @@
     };
     var syncIndicator = function () {
       if (!indicator) return;
-      indicator.textContent = 'Apto ' + selectedApt + ' · Foto ' + (i + 1) + ' de ' + photosPerApt;
-      indicator.setAttribute('data-en', 'Apt ' + selectedApt + ' · Photo ' + (i + 1) + ' of ' + photosPerApt);
+      var total = activeCards().length || photosPerApt;
+      indicator.textContent = 'Apto ' + selectedApt + ' · Foto ' + (i + 1) + ' de ' + total;
+      indicator.setAttribute('data-en', 'Apt ' + selectedApt + ' · Photo ' + (i + 1) + ' of ' + total);
     };
     var layout = function () {
       var active = activeCards();
@@ -504,7 +507,10 @@
     };
     var setSelectedApt = function (apt, whenDone) {
       apt = parseInt(apt, 10);
-      if (apt !== 1 && apt !== 2) return;
+      var allowed = Array.prototype.some.call(aptPicks, function (btn) {
+        return parseInt(btn.getAttribute('data-apt-pick') || '0', 10) === apt;
+      });
+      if (!allowed) return;
       if (selectedApt === apt) return;
       var done = function () { if (whenDone) whenDone(); };
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
