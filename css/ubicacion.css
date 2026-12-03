@@ -15,7 +15,7 @@
 .ubic__capa{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
 .ubic__capa img{display:block;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none;image-rendering:auto}
 body.alrio .ubic__capa img{max-width:none}
-.ubic__halo{position:absolute;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .4s .7s}
+.ubic__halo{position:absolute;z-index:5;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .4s .7s}
 .ubic__halo.is-on{opacity:1}
 .ubic__halo::before,.ubic__halo::after{content:"";position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;animation:ubicPulso 1.8s ease-out infinite}
 .ubic__halo::after{animation-delay:.9s}

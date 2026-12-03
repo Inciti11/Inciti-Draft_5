@@ -300,6 +300,10 @@
     entorno: {
       es: 'Las imágenes publicadas, planos, renders y demás piezas publicitarias son simples representaciones gráficas de diseño no contractuales. Las fachadas, elementos comunes y restantes espacios son orientativas y/o podrán ser objeto de verificación. Pueden variar en su percepción y construcción final, están sujetos a modificación y/o cambios sin previo aviso o consulta, los mismos no constituyen oferta por parte del Promotor y/o Constructor.',
       en: 'The published images, floor plans, renders and other advertising materials are simple non-contractual design graphic representations. The facades, common elements and remaining spaces are indicative and/or subject to verification. They may vary in perception and final construction, are subject to modification and/or changes without prior notice or consultation, and do not constitute an offer by the Developer and/or Builder.'
+    },
+    publicidad: {
+      es: 'Las imágenes publicadas, planos, renders y demás piezas publicitarias son simples interpretaciones gráficas de diseño no contractuales. Las fachadas, elementos comunes y restantes expuestos son orientativos y/o pueden ser objeto de verificación. Pueden variar en su percepción y construcción final, están sujetos a modificación y/o cambios sin previo aviso o consulta, los mismos no constituyen oferta por parte del Promotor y/o Constructor.',
+      en: 'The published images, plans, renders and other advertising pieces are simple non-contractual graphic interpretations of the design. The facades, common elements and other features shown are indicative and/or may be subject to verification. They may vary in perception and final construction, are subject to modification and/or changes without prior notice or consultation, and do not constitute an offer by the Developer and/or Builder.'
     }
   };
   var legalKindFor = function (box) {

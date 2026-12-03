@@ -3,13 +3,14 @@
      dot:  punto exacto marcado en la imagen, donde late el halo
      zoom: acercamiento (1 = foto a la altura del visor) */
   const lugares = [
-    {n:"ALRÍO",                   nEn:"ALRÍO",                   d:"El proyecto",        dEn:"The project",        foco:[75.5,55], dot:[75.7,42.4], zoom:1.35},
-    {n:"Luna del Río",            nEn:"Luna del Río",            d:"A pasos",            dEn:"Steps away",         foco:[16.5,44], dot:[11.7,37.6], zoom:1.7},
-    {n:"Estatua de Sofía Vergara",nEn:"Sofía Vergara statue",    d:"A pasos",            dEn:"Steps away",         foco:[16,62],   dot:[22.7,62.4], zoom:1.7},
-    {n:"Canchas deportivas",      nEn:"Sports courts",           d:"Al frente",          dEn:"On the waterfront",  foco:[25,74],   dot:[33.3,75.7], zoom:1.7},
-    {n:"Av. del Río",             nEn:"Av. del Río",             d:"Frente al proyecto", dEn:"At the door",        foco:[40.4,63], dot:[40.4,66.9], zoom:1.7},
-    {n:"Calle 72",                nEn:"Calle 72",                d:"A una cuadra",       dEn:"One block",          foco:[33.8,40], dot:[33.8,41.3], zoom:1.7},
-    {n:"Vía 40",                  nEn:"Vía 40",                  d:"A una cuadra",       dEn:"One block",          foco:[56.4,39], dot:[56.4,41.2], zoom:1.7}
+    {n:"ALRÍO",                   nEn:"ALRÍO",                   d:"El proyecto",        dEn:"The project",        foco:[74,50],  dot:[73.2,36.5], zoom:1.35},
+    {n:"Luna del Río",            nEn:"Luna del Río",            d:"A pasos",            dEn:"Steps away",         foco:[16,36],  dot:[10.5,28.7], movil:[16,28.7], zMovil:1.25, zoom:1.7},
+    {n:"Kristal Mall",            nEn:"Kristal Mall",            d:"A pasos",            dEn:"Steps away",         foco:[46,42],  dot:[46.4,40.0], zoom:1.7},
+    {n:"Estatua de Sofía Vergara",nEn:"Sofía Vergara statue",    d:"A pasos",            dEn:"Steps away",         foco:[24,58],  dot:[29.6,58.3], movil:[21.5,58.3], zMovil:1.25, zoom:1.7},
+    {n:"Canchas deportivas",      nEn:"Sports courts",           d:"Al frente",          dEn:"On the waterfront",  foco:[38,70],  dot:[43.5,73.5], movil:[33.5,73.5], zMovil:1.25, zoom:1.7},
+    {n:"Av. del Río",             nEn:"Av. del Río",             d:"Frente al proyecto", dEn:"At the door",        foco:[50,64],  dot:[52.7,68.1], zoom:1.7},
+    {n:"Calle 72",                nEn:"Calle 72",                d:"A una cuadra",       dEn:"One block",          foco:[34,32],  dot:[32.4,31.2], zoom:1.7},
+    {n:"Vía 40",                  nEn:"Vía 40",                  d:"A una cuadra",       dEn:"One block",          foco:[56,34],  dot:[58.5,30.9], zoom:1.7}
   ];
 
   const visor=document.getElementById('visor'),capa=document.getElementById('capa'),
@@ -39,12 +40,15 @@
     if(e.key==='ArrowLeft'){ e.preventDefault(); ir(actual-1); }
   });
 
-  // En móvil el pin debe quedar al centro del visor; en escritorio se usa foco compositivo
+  // En móvil se encuadra para que quepa la etiqueta; en escritorio se usa el foco
   function esMobil(){
     return visor.clientWidth / visor.clientHeight <= 1.2;
   }
   function objetivo(L){
-    return esMobil() ? L.dot : L.foco;
+    return esMobil() ? (L.movil || L.dot) : L.foco;
+  }
+  function acercar(L){
+    return esMobil() && L.zMovil ? L.zMovil : L.zoom;
   }
 
   // Calcula la posición de cámara para un foco y zoom dados
@@ -63,19 +67,19 @@
     capa.style.width=H*ratio+'px'; capa.style.height=H+'px';
     halo.style.left=L.dot[0]+'%'; halo.style.top=L.dot[1]+'%';
     const tgt=objetivo(L);
-    const destino=camara(tgt[0],tgt[1],L.zoom);
+    const destino=camara(tgt[0],tgt[1],acercar(L));
     const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if(animar && previo && !quieto){
       const desde=getComputedStyle(capa).transform;
       if(anim) anim.cancel();
-      const prevT=objetivo(previo);
+      const prevT=objetivo(previo) || tgt;
       const dx=tgt[0]-prevT[0], dy=tgt[1]-prevT[1];
       const dist=Math.hypot(dx,dy);                       // en % de la imagen
       const dur=Math.min(2600, 1100 + dist*28);
       const cuadros=[{transform:desde}];
       if(dist>15){
-        const zMin=Math.min(L.zoom,previo.zoom), alejar=Math.max(1, zMin - Math.min(.55, dist/90));
+        const zMin=Math.min(acercar(L),acercar(previo)), alejar=Math.max(1, zMin - Math.min(.55, dist/90));
         cuadros.push({transform:camara((tgt[0]+prevT[0])/2,(tgt[1]+prevT[1])/2,alejar), offset:.5});
       }
       cuadros.push({transform:destino});
@@ -125,7 +129,7 @@
     const H=visor.clientHeight;
     capa.style.width=H*ratio+'px'; capa.style.height=H+'px';
     capa.style.transform=camara(50,50,1);
-    previo={foco:[50,50],zoom:1};
+    previo={foco:[50,50],dot:[50,50],zoom:1};
     pintarTextos();
     let arrancó=false;
     new IntersectionObserver(([e])=>{

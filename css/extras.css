@@ -110,10 +110,11 @@
 }
 .ubic__visor > .al-legal-note {
   z-index: 8;
-  color: rgba(244, 238, 224, .92);
-  text-shadow: 0 1px 4px rgba(16, 14, 12, .8);
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 14, 12, .72) 28%, rgba(16, 14, 12, .94) 100%);
-  padding-bottom: 10px;
+  padding: 10px 16px 8px;
+  font-size: 9px;
+  line-height: 1.35;
+  color: rgba(244, 238, 224, .78);
+  text-shadow: none;
 }
 .al-lb-box .al-legal-note {
   border-radius: 0 0 var(--radius) var(--radius);
@@ -896,7 +897,11 @@ body.alrio a.al-advisor-wa:focus-visible {
     letter-spacing: 0;
   }
   .ubic__visor > .al-legal-note {
-    padding-bottom: 8px;
+    font-size: 6.5px;
+    line-height: 1.22;
+    padding: 8px 8px 5px;
+    letter-spacing: 0;
+    text-align: left;
   }
   .al-wa { right: calc(var(--pad) - 10px); bottom: 86px; width: 42px; height: 42px; }
   .al-wa-msg { font-size: 10px; height: 36px; padding: 0 18px 0 14px; right: 34px; }
