@@ -3,7 +3,7 @@
      dot:  punto exacto marcado en la imagen, donde late el halo
      zoom: acercamiento (1 = foto a la altura del visor) */
   const lugares = [
-    {n:"ALRÍO",                   nEn:"ALRÍO",                   d:"El proyecto",        dEn:"The project",        foco:[74,50],  dot:[73.1,34.2], movil:[73,40], zoom:1.35},
+    {n:"ALRÍO",                   nEn:"ALRÍO",                   d:"El proyecto",        dEn:"The project",        foco:[74,50],  dot:[73.1,34.9], movil:[73,40], zoom:1.35},
     {n:"Luna del Río",            nEn:"Luna del Río",            d:"A pasos",            dEn:"Steps away",         foco:[16,36],  dot:[10.5,28.7], movil:[16,28.7], zMovil:1.25, zoom:1.7},
     {n:"Kristal Mall",            nEn:"Kristal Mall",            d:"A pasos",            dEn:"Steps away",         foco:[46,42],  dot:[46.4,40.0], zoom:1.7},
     {n:"Estatua de Sofía Vergara",nEn:"Sofía Vergara statue",    d:"A pasos",            dEn:"Steps away",         foco:[24,58],  dot:[29.6,58.3], movil:[21.5,58.3], zMovil:1.25, zoom:1.7},
